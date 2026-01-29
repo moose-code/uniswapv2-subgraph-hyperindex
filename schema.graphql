@@ -1,0 +1,74 @@
+# Factory PairCreated event entity
+type PairCreatedEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  token0: String!
+  token1: String!
+  pair: String!
+  pairIndex: BigInt!
+}
+
+# Pair Mint event entity
+type MintEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  pair_id: String!
+  sender: String!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+# Pair Burn event entity
+type BurnEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  pair_id: String!
+  sender: String!
+  amount0: BigInt!
+  amount1: BigInt!
+  to: String!
+}
+
+# Pair Swap event entity
+type SwapEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  pair_id: String!
+  sender: String!
+  amount0In: BigInt!
+  amount1In: BigInt!
+  amount0Out: BigInt!
+  amount1Out: BigInt!
+  to: String!
+}
+
+# Pair Transfer event entity
+type TransferEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  pair_id: String!
+  from: String!
+  to: String!
+  value: BigInt!
+}
+
+# Pair Sync event entity
+type SyncEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  transaction_hash: String!
+  pair_id: String!
+  reserve0: BigInt!
+  reserve1: BigInt!
+}

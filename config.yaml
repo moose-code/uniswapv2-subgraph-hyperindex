@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: uniswapv2-indexer
+description: Uniswap V2 Protocol Indexer
+
+contracts:
+  - name: Factory
+    handler: src/EventHandlers.ts
+    events:
+      - event: "PairCreated(address indexed token0, address indexed token1, address pair, uint256)"
+        field_selection:
+          transaction_fields:
+            - hash
+  - name: Pair
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Mint(address indexed sender, uint256 amount0, uint256 amount1)"
+        field_selection:
+          transaction_fields:
+            - hash
+      - event: "Burn(address indexed sender, uint256 amount0, uint256 amount1, address indexed to)"
+        field_selection:
+          transaction_fields:
+            - hash
+      - event: "Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)"
+        field_selection:
+          transaction_fields:
+            - hash
+      - event: "Transfer(address indexed from, address indexed to, uint256 value)"
+        field_selection:
+          transaction_fields:
+            - hash
+      - event: "Sync(uint112 reserve0, uint112 reserve1)"
+        field_selection:
+          transaction_fields:
+            - hash
+
+chains:
+  - id: 1 # Ethereum Mainnet
+    start_block: 10000834
+    contracts:
+      - name: Factory
+        address:
+          - 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f
+      - name: Pair
+        # No address - dynamically registered via contractRegister
+
+address_format: lowercase
